@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connecting TikTok | Command Post Studios</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#07090f;color:#f2efe6;font:18px/1.6 system-ui,-apple-system,sans-serif;text-align:center;padding:24px}
+.box{max-width:560px;background:#10141f;border:1px solid rgba(255,255,255,.09);border-radius:22px;padding:36px 40px}h1{font-size:26px;margin:0 0 10px;color:#d4a64a}a{color:#d4a64a}</style></head>
+<body><div class="box"><h1>Connecting TikTok&hellip;</h1>
+<p id="msg">Sending you back to Command Post on this computer.</p></div>
+<script>
+// Command Post Studios: TikTok sends the login here. Pass it straight to Command Post on this same computer.
+var q = new URLSearchParams(location.search);
+var m = document.getElementById("msg");
+if (q.get("error")) {
+  m.textContent = "TikTok login was not finished: " + (q.get("error_description") || q.get("error")) + ". You can close this page and try again from Command Post.";
+} else if (q.get("code") && q.get("state")) {
+  location.replace("http://127.0.0.1:8772/tiktok/callback?" + new URLSearchParams({code: q.get("code"), state: q.get("state")}).toString());
+  setTimeout(function(){ m.innerHTML = 'If nothing happens, make sure Command Post is running on this computer, then <a href="http://127.0.0.1:8772/tiktok/connect">try again</a>.'; }, 6000);
+} else {
+  m.textContent = "This page is used by Command Post Studios to connect its own TikTok account. Nothing to do here.";
+}
+</script></body></html>
